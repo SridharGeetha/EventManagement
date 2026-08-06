@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import posthog from "posthog-js";
 import type { EventItem } from "@/lib/constants";
 
 interface EventCardProps {
@@ -7,6 +10,13 @@ interface EventCardProps {
 }
 
 const EventCard = ({ event }: EventCardProps) => {
+  const handleDetailsClick = () => {
+    posthog.capture("event_details_viewed", {
+      event_id: event.id,
+      event_category: event.category,
+    });
+  };
+
   return (
     <article id="event-card" className="rounded-[16px] border border-dark-200 bg-dark-100 p-3 shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
       <Image
@@ -49,6 +59,7 @@ const EventCard = ({ event }: EventCardProps) => {
 
         <Link
           href="#"
+          onClick={handleDetailsClick}
           className="mt-2 inline-flex w-fit items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-cyan-300"
         >
           View Details
